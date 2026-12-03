@@ -320,15 +320,15 @@ Stage/
 | Wheel | `.github/workflows/ci.yml` | Builds and smoke-tests the wheel on Ubuntu, Windows and macOS |
 | Card | `.github/workflows/ci.yml` | Renders the AI apps' posting card in Chromium against a real `stage mcp` |
 | CodeQL | `.github/workflows/codeql.yml` | Static analysis for Python and the workflows themselves |
-| Canary | `.github/workflows/canary.yml` | Probes one live board per platform and opens an issue on drift |
-| App canary | `.github/workflows/app-canary.yml` | Connects Stage to 13 AI apps at their latest releases on all three systems |
+| Canary | `.github/workflows/canary.yml` | Run by hand: probes one live board per platform and opens an issue on drift |
+| App canary | `.github/workflows/app-canary.yml` | Run by hand: connects Stage to 13 AI apps at their latest releases on all three systems |
 | Release | `.github/workflows/release.yml` | Re-runs lint, types, tests, coverage and pip-audit, checks the sdist installs, then publishes from a `v*` tag |
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/NicholasXydis/Stage/main/assets/ci-flow.svg" alt="Quality checks on Python 3.12, the full suite on 3.13, 3.14, Windows and macOS, the posting card in a browser, a wheel smoke test on three operating systems, and CodeQL. Any failing check fails the run" width="100%">
 </div>
 
-Any failing gate blocks the merge. The canary runs weekly and opens an issue
+Any failing gate blocks the merge. The canary, run by hand, opens an issue
 when a board changes shape, so parser drift surfaces before a sync does.
 
 Every run also builds the wheel and installs it into a clean environment outside

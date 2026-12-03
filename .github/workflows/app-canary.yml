@@ -1,18 +1,7 @@
 name: App canary
 
 on:
-  schedule:
-    - cron: "0 15 * * 2"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/app-canary.yml
-      - scripts/app_canary.py
-      - src/stage/domain/ai_apps.py
-      - src/stage/services/ai_catalogue.py
-      - src/stage/services/app_config.py
-      - src/stage/services/connect.py
 
 permissions:
   contents: read
